@@ -1,0 +1,13 @@
+1. uv init
+2. uv add "fastapi[standard]"
+3. to activate venv --> source .venv/Scripts/activate
+4. to run server    --> uv run fastapi dev / uv run fastapi dev main.py
+5. sqlalchemy       --> uv add sqlalchemy
+6. postgresql driver--> uv add "psycopg[binary]"
+7. alembic          --> uv add alembic
+8. pydantic         --> uv add pydantic-settings
+9. python dotenv    --> uv add python-dotenv
+10. pytest          --> uv add --dev pytest
+11. httpx           --> uv add --dev httpx
+12. psycopg2 binary --> uv add psycopg2-binary
+13. psycopg2        --> uv add psycopg2
