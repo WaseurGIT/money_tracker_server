@@ -1,3 +1,6 @@
+from datetime import datetime
+from decimal import Decimal
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 # from sqlalchemy import UUID
 from uuid import UUID
@@ -16,4 +19,24 @@ class UserResponse(BaseModel):
     username: str
     email: EmailStr
     
+    model_config = ConfigDict(from_attributes=True)
+    
+class TransactionCreate(BaseModel):
+    transaction_type: str
+    transaction_title: str
+    amount: Decimal = Field(gt=0)
+    date: datetime
+    category: str
+    description: str | None = None
+    
+    
+class TransactionResponse(BaseModel):
+    id: UUID
+    transaction_type: str
+    transaction_title: str
+    amount: Decimal
+    date: datetime
+    category: str
+    description: str | None = None
+
     model_config = ConfigDict(from_attributes=True)

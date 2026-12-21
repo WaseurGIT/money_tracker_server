@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import models
 from .database import engine
 from .routers import auth
+from .routers import transactions
 
 app = FastAPI()
 
@@ -21,6 +22,7 @@ models.Base.metadata.create_all(bind=engine)
 
 # Include routers
 app.include_router(auth.router)
+app.include_router(transactions.router)
 
 
 @app.get("/")

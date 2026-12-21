@@ -98,18 +98,6 @@ def get_current_user(access_token: str = Cookie(None), db: Session = Depends(get
 
     return user
 
-
-@router.post("/logout")
-def logout_user(response: Response):
-    response.delete_cookie(
-        key="access_token",
-        httponly=True,
-        secure=False,  # True in production with HTTPS
-        samesite="lax",
-    )
-
-    return {"message": "Logged out successfully"}
-
 @router.get("/me")
 def get_me(current_user: models.User = Depends(get_current_user)):
     return {

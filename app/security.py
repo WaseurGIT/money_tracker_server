@@ -21,11 +21,15 @@ def verify_password(plain_password:str, hashed_password:str) -> bool:
 
 # JWT configuration
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+
+# HS256 is a cryptographic signing algorithm.
 ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(
     os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60")
 )
 
+
+# creates a JWT when a user successfully logs in.
 def create_access_token(data: dict):
     to_encode = data.copy()
 
