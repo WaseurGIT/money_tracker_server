@@ -8,6 +8,7 @@ from fastapi import Cookie
 from ..security import verify_access_token
 from fastapi import APIRouter, Depends, HTTPException, Response
 from ..security import create_access_token
+from ..security import ACCESS_TOKEN_EXPIRE_MINUTES
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -59,9 +60,9 @@ def login_user(
         key="access_token",
         value=access_token,
         httponly=True,
-        secure=False,  # True in production with HTTPS
+        secure=True,  # True in production with HTTPS
         samesite="lax",
-        max_age=30 * 60,
+        max_age= ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
 
     return {
