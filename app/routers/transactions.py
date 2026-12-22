@@ -147,3 +147,23 @@ def get_transaction_summary(
     )
 
     return summary
+
+
+@router.get("/{transaction_id}", response_model=schemas.TransactionResponse)
+def get_transaction(
+    transaction_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    transaction = db.query(models.Transaction).filter(
+        models.Transaction.id == transaction_id,
+        models.Transaction.user_id == current_user.id,
+    ).first()
+
+    if not transaction:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Transaction not found",
+        )
+
+    return transaction
