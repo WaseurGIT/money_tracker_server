@@ -61,7 +61,7 @@ def login_user(
         value=access_token,
         httponly=True,
         secure=True,  # True in production with HTTPS
-        samesite="lax",
+        samesite="none",
         max_age= ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
 
@@ -80,8 +80,8 @@ def logout_user(response: Response):
     response.delete_cookie(
         key="access_token",
         httponly=True,
-        secure=False,
-        samesite="lax",
+        secure=True,
+        samesite="none",
     )
     return {"message": "Logout successful"}
 
