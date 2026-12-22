@@ -8,6 +8,8 @@ from .auth import get_current_user
 from sqlalchemy import func
 from decimal import Decimal
 
+from uuid import UUID
+
 
 router = APIRouter(
     prefix="/transactions",
@@ -49,6 +51,63 @@ def get_transactions(
         .all()
     )
     return transactions
+
+
+@router.put("/{transaction_id}", response_model=schemas.TransactionResponse)
+def update_transaction(
+    transaction_id: UUID,
+    transaction: schemas.TransactionCreate,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    existing_transaction = (
+        db.query(models.Transaction)
+        .filter(
+            models.Transaction.id == transaction_id,
+            models.Transaction.user_id == current_user.id,
+        )
+        .first()
+    )
+
+    if not existing_transaction:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Transaction not found",
+        )
+    existing_transaction.transaction_type = transaction.transaction_type
+    existing_transaction.transaction_title = transaction.transaction_title
+    existing_transaction.amount = transaction.amount
+    existing_transaction.date = transaction.date
+    existing_transaction.category = transaction.category
+    existing_transaction.description = transaction.description
+
+    db.commit()
+    db.refresh(existing_transaction)
+
+    return existing_transaction
+
+
+@router.delete("/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_transaction(
+    transaction_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    transaction = db.query(models.Transaction).filter(
+        models.Transaction.id == transaction_id,
+        models.Transaction.user_id == current_user.id,
+    ).first()
+
+    if not transaction:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Transaction not found",
+        )
+
+    db.delete(transaction)
+    db.commit()
+
+    return {"message": "Transaction deleted successfully"}
 
 
 @router.get("/summary")
